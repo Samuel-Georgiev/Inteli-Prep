@@ -1,0 +1,59 @@
+# Model weights (very large)
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.tar
+agent/model/
+Finetune/mistral-lora-single-gpu/model/mistral-7b/
+Finetune/mistral-lora-single-gpu/model/mistral-7b_extended/
+Finetune/mistral-lora-single-gpu/model/*.tar
+
+# Training data
+agent/data/interview_train.jsonl
+Finetune/mistral-lora-single-gpu/data/train.jsonl
+
+# Vector store database
+agent/rag/db/
+
+# Training runs and logs
+Finetune/mistral-lora-single-gpu/runs/
+
+# Virtual environments
+.venv/
+venv/
+torch_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.log
+
+# llama.cpp build artifacts
+Finetune/llama.cpp/build/
+Finetune/llama.cpp/*.o
+Finetune/llama.cpp/*.so
+
+# Claude settings
+.claude/
+
+# Misc
+UAPEC9YWJH.txt
