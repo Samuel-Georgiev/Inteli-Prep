@@ -1,0 +1,34 @@
+# Agent inference + serving dependencies
+# Install separately from Finetune/mistral-lora-single-gpu/requirements.txt
+#
+# Recommended: create a new conda env
+#   conda create -n interview_agent python=3.10
+#   conda activate interview_agent
+#   pip install -r agent/requirements.txt
+
+# PyTorch  - install the CUDA 12.1 wheel explicitly:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+torch
+
+# Mistral native inference (loads consolidated.00.pth + params.json + tokenizer.model.v3)
+mistral_inference>=1.4.0
+mistral_common>=1.5.0
+
+# RAG
+chromadb>=0.5.0
+sentence-transformers>=2.7.0
+
+# API server
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+websockets>=12.0
+
+# Docker SDK (code execution sandbox)
+docker>=7.0.0
+
+# Dataset generation
+anthropic>=0.28.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
