@@ -1,0 +1,88 @@
+# This .gitignore is designed for:
+# - Python ML projects
+# - CUDA / WSL2 environments
+# - Large language model fine-tuning
+# - Safe public GitHub publication
+
+
+############################
+# Python
+############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+
+############################
+# Virtual Environments
+############################
+venv/
+mistral-venv/
+.env
+.env.*
+
+############################
+# Build / Packaging
+############################
+build/
+dist/
+*.egg-info/
+.eggs/
+
+############################
+# Jupyter
+############################
+.ipynb_checkpoints/
+
+############################
+# IDE / OS
+############################
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+############################
+# Training Outputs
+############################
+runs/
+logs/
+checkpoints/
+tensorboard/
+
+############################
+# Model Weights (CRITICAL)
+############################
+model/mistral-7b*/
+model/*/consolidated*.pth
+model/*.tar
+model/**/*.bin
+model/**/*.safetensors
+model/**/tokenizer.model
+model/**/tokenizer.json
+
+############################
+# Data (User-Specific)
+############################
+data/*.jsonl
+data/*.json
+data/raw/
+data/processed/
+
+############################
+# CUDA / NCCL
+############################
+*.nvprof
+*.nsys-rep
+*.qdrep
+*.log
+
+############################
+# WSL / Linux
+############################
+.cache/
+.tmp/
+*.swp
