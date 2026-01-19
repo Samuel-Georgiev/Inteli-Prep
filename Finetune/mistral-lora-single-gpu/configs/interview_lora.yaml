@@ -1,0 +1,28 @@
+model_id_or_path: model/mistral-7b_extended
+run_dir: runs/lora-interview-v1
+
+lora:
+  enable: true
+  rank: 16
+  scaling: 16
+  dropout: 0.05
+
+optim:
+  lr: 1e-4
+  weight_decay: 0.1
+  pct_start: 0.05
+
+# 216 samples / batch_size=1 = ~19 steps/epoch at seq_len=2048.
+# Target 3-4 epochs to adapt style without overfitting: ~75 steps.
+max_steps: 600
+
+batch_size: 1
+seq_len: 2048
+
+data:
+  # Path is relative to the mistral-lora-single-gpu/ working directory.
+  # The generated file lives at agent/data/interview_train.jsonl from the repo root,
+  # so from mistral-lora-single-gpu/ the relative path is:
+  instruct_data: ../../agent/data/interview_train.jsonl
+  instruct:
+    shuffle: true
