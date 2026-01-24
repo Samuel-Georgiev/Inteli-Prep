@@ -1,0 +1,22 @@
+model_id_or_path: model/mistral-7b_extended
+run_dir: runs/lora-mistral-7b
+
+lora:
+  enable: true
+  rank: 16
+  scaling: 16
+  dropout: 0.05
+
+optim:
+  lr: 1e-4
+  weight_decay: 0.1
+  pct_start: 0.05
+
+max_steps: 10
+
+batch_size: 1
+seq_len: 2048
+
+data:
+  data: data/train.jsonl
+  shuffle: false
