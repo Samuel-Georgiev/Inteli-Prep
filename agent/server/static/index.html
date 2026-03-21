@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InteliPrep  - Technical Interview Practice</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #252836;
+      --border: #2e3147;
+      --accent: #6c63ff;
+      --accent-hover: #7c73ff;
+      --text: #e2e8f0;
+      --muted: #8892a4;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: -0.3px; }
+    .logo span { color: var(--text); }
+    #header-meta { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+    /* ── Start screen ── */
+    #start-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      width: 480px;
+      max-width: 100%;
+    }
+    .card h2 { font-size: 22px; margin-bottom: 4px; }
+    .card p  { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+    /* ── Upload areas ── */
+    .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .upload-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      position: relative;
+    }
+    .upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: rgba(108,99,255,.07); }
+    .upload-zone.has-file { border-color: var(--green); border-style: solid; }
+    .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-icon { font-size: 20px; margin-bottom: 5px; }
+    .upload-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .upload-name { font-size: 11px; color: var(--green); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .suggestion-bar {
+      background: rgba(108,99,255,.1);
+      border: 1px solid rgba(108,99,255,.3);
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: none;
+    }
+    .suggestion-bar b { color: var(--accent); }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all .15s;
+      user-select: none;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.on { border-color: var(--accent); background: rgba(108,99,255,.15); color: var(--accent); }
+    .chip input { display: none; }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background .15s;
+      margin-top: 4px;
+    }
+    .btn:hover  { background: var(--accent-hover); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* ── Chat screen ── */
+    #chat-screen {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    .msg-wrap { display: flex; flex-direction: column; max-width: 74%; }
+    .msg-wrap.candidate { align-self: flex-end; align-items: flex-end; }
+    .msg-wrap.interviewer { align-self: flex-start; }
+
+    .msg-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+      padding: 0 2px;
+    }
+
+    .bubble {
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+    .bubble.interviewer {
+      background: #1e2130;
+      border: 1px solid var(--border);
+    }
+    .bubble.candidate {
+      background: #2a1f4a;
+      border: 1px solid rgba(108,99,255,.35);
+    }
+
+    .bubble pre {
+      background: rgba(0,0,0,.35);
+      border-radius: 6px;
+      padding: 12px;
+      overflow-x: auto;
+      margin: 8px 0;
+      font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .bubble code {
+      font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+      background: rgba(0,0,0,.3);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    .bubble strong { color: #c9d4e8; }
+
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .verdict.pass { background: rgba(34,197,94,.15); color: var(--green); border: 1px solid rgba(34,197,94,.3); }
+    .verdict.fail { background: rgba(239,68,68,.15);  color: var(--red);   border: 1px solid rgba(239,68,68,.3); }
+
+    .sys-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 4px;
+    }
+
+    /* ── Typing indicator ── */
+    .typing { display: flex; gap: 5px; align-items: center; padding: 10px 4px; }
+    .typing span {
+      width: 7px; height: 7px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bop 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes bop {
+      0%,60%,100% { transform: translateY(0); }
+      30%          { transform: translateY(-7px); }
+    }
+
+    /* ── Input bar ── */
+    #input-bar {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      background: var(--surface);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    #editor-wrap {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      transition: border-color .15s;
+    }
+    #editor-wrap.focused { border-color: var(--accent); }
+    #msg-input { height: 180px; width: 100%; font-size: 13px; }
+
+    /* Ace editor theme overrides to match UI */
+    .ace_editor { background: var(--surface2) !important; color: var(--text) !important; }
+    .ace_gutter { background: var(--surface) !important; color: var(--muted) !important; border-right: 1px solid var(--border) !important; }
+    .ace_gutter-active-line { background: var(--surface2) !important; }
+    .ace_cursor { color: var(--accent) !important; }
+    .ace_active-line { background: rgba(108,99,255,.07) !important; }
+    .ace_selection { background: rgba(108,99,255,.25) !important; }
+
+    #send-btn { width: auto; padding: 10px 22px; margin-top: 0; align-self: flex-end; }
+    .hint { font-size: 11px; color: var(--muted); padding-top: 5px; }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.4/ace.min.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">Inteli<span>Prep</span></div>
+  <div id="header-meta">AI-powered technical interview practice</div>
+</div>
+
+<!-- ── Start screen ── -->
+<div id="start-screen">
+  <div class="card">
+    <h2>Start your interview</h2>
+    <p>Practice with an AI interviewer that adapts to your level</p>
+
+    <form id="start-form">
+
+      <div class="upload-row">
+        <div class="upload-zone" id="resume-zone">
+          <input type="file" id="resume-file" accept=".pdf,.docx,.doc,.txt">
+          <div class="upload-icon">📄</div>
+          <div class="upload-label">Resume / CV</div>
+          <div class="upload-name" id="resume-name">optional</div>
+        </div>
+        <div class="upload-zone" id="jd-zone">
+          <input type="file" id="jd-file" accept=".pdf,.docx,.doc,.txt">
+          <div class="upload-icon">📋</div>
+          <div class="upload-label">Job Description</div>
+          <div class="upload-name" id="jd-name">optional</div>
+        </div>
+      </div>
+
+      <div class="suggestion-bar" id="suggestion-bar">
+        Suggested from your documents  - topics and level have been pre-selected.
+      </div>
+
+      <div class="form-group">
+        <label for="cname">Your name</label>
+        <input id="cname" type="text" placeholder="Sam" required>
+      </div>
+
+      <div class="form-group">
+        <label for="slevel">Experience level</label>
+        <select id="slevel">
+          <option value="junior">Junior  (0 - 2 yrs)</option>
+          <option value="mid" selected>Mid-level (2 - 5 yrs)</option>
+          <option value="senior">Senior  (5+ yrs)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Topics <span style="font-weight:400;text-transform:none">(pick at least one)</span></label>
+        <div class="topics-grid" id="topics-grid"></div>
+      </div>
+
+      <button class="btn" id="start-btn" type="submit">Start Interview →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── Chat screen ── -->
+<div id="chat-screen">
+  <div id="messages"></div>
+  <div id="input-bar">
+    <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+      <div id="editor-wrap"><div id="msg-input"></div></div>
+      <div class="hint">Ctrl+Enter to send &nbsp;·&nbsp; Tab to indent</div>
+    </div>
+    <button class="btn" id="send-btn">Send</button>
+  </div>
+</div>
+
+<script>
+  /* ── Topic chips ── */
+  const TOPICS = [
+    'arrays','strings','trees','graphs',
+    'dynamic programming','sorting',
+    'binary search','linked lists','hash tables','recursion'
+  ];
+  const grid = document.getElementById('topics-grid');
+  TOPICS.forEach(t => {
+    const lbl = document.createElement('label');
+    lbl.className = 'chip';
+    lbl.innerHTML = `<input type="checkbox" value="${t}"> ${t}`;
+    lbl.querySelector('input').addEventListener('change', e =>
+      lbl.classList.toggle('on', e.target.checked));
+    grid.appendChild(lbl);
+  });
+
+  /* ── Code editor ── */
+  const editor = ace.edit('msg-input');
+  editor.setTheme('ace/theme/tomorrow_night');
+  editor.session.setMode('ace/mode/python');
+  editor.setOptions({
+    showPrintMargin: false,
+    tabSize: 4,
+    useSoftTabs: true,
+    fontSize: '13px',
+    fontFamily: "'Fira Code', 'Cascadia Code', 'Courier New', monospace",
+    highlightActiveLine: true,
+    showLineNumbers: true,
+  });
+  editor.renderer.setPadding(8);
+  editor.commands.addCommand({
+    name: 'send',
+    bindKey: { win: 'Ctrl-Enter', mac: 'Command-Enter' },
+    exec: () => send(),
+  });
+  editor.on('focus', () => document.getElementById('editor-wrap').classList.add('focused'));
+  editor.on('blur',  () => document.getElementById('editor-wrap').classList.remove('focused'));
+
+  /* ── State ── */
+  let ws = null, busy = false;
+
+  /* ── Document uploads ── */
+  let _resumeFile = null, _jdFile = null;
+  let _jdSummary = '', _candidateSummary = '';
+
+  function setupUploadZone(zoneId, inputId, nameId, getOther, setFile) {
+    const zone  = document.getElementById(zoneId);
+    const input = document.getElementById(inputId);
+    const label = document.getElementById(nameId);
+
+    input.addEventListener('change', () => {
+      if (input.files[0]) {
+        setFile(input.files[0]);
+        label.textContent = input.files[0].name;
+        zone.classList.add('has-file');
+        parseDocs();
+      }
+    });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('drag-over');
+      const f = e.dataTransfer.files[0];
+      if (f) { setFile(f); label.textContent = f.name; zone.classList.add('has-file'); parseDocs(); }
+    });
+  }
+
+  setupUploadZone('resume-zone', 'resume-file', 'resume-name', () => _jdFile,    f => _resumeFile = f);
+  setupUploadZone('jd-zone',     'jd-file',     'jd-name',     () => _resumeFile, f => _jdFile = f);
+
+  async function parseDocs() {
+    if (!_resumeFile && !_jdFile) return;
+    const fd = new FormData();
+    if (_resumeFile)  fd.append('resume',          _resumeFile);
+    if (_jdFile)      fd.append('job_description',  _jdFile);
+
+    try {
+      const r = await fetch('/parse_docs', { method: 'POST', body: fd });
+      if (!r.ok) return;
+      const { topics, level, jd_summary, candidate_summary } = await r.json();
+      _jdSummary        = jd_summary        || '';
+      _candidateSummary = candidate_summary || '';
+
+      // Pre-select level.
+      if (level) document.getElementById('slevel').value = level;
+
+      // Pre-select topic chips.
+      document.querySelectorAll('#topics-grid input[type=checkbox]').forEach(cb => {
+        const on = topics.includes(cb.value);
+        cb.checked = on;
+        cb.closest('.chip').classList.toggle('on', on);
+      });
+
+      // Show suggestion bar.
+      const bar = document.getElementById('suggestion-bar');
+      bar.style.display = 'block';
+      bar.innerHTML = `Suggested from your documents  - <b>${topics.slice(0,4).join(', ')}</b> · level: <b>${level || 'mid'}</b>`;
+    } catch (_) {}
+  }
+
+  /* ── Start form ── */
+  document.getElementById('start-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name   = document.getElementById('cname').value.trim();
+    const skill  = document.getElementById('slevel').value;
+    const topics = [...document.querySelectorAll('#topics-grid input:checked')].map(i => i.value);
+    if (!topics.length) { alert('Please select at least one topic.'); return; }
+
+    const btn = document.getElementById('start-btn');
+    btn.disabled = true; btn.textContent = 'Starting…';
+
+    try {
+      const r = await fetch('/start_interview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ candidate_name: name, skill_level: skill, topics,
+                               jd_summary: _jdSummary, candidate_summary: _candidateSummary })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      const { session_id, first_question } = await r.json();
+      openChat(session_id, first_question, name, skill);
+    } catch(err) {
+      alert('Could not start session: ' + err.message);
+      btn.disabled = false; btn.textContent = 'Start Interview →';
+    }
+  });
+
+  /* ── Open chat ── */
+  function openChat(sid, firstQ, name, skill) {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('chat-screen').style.display = 'flex';
+    document.getElementById('header-meta').textContent = `${name} · ${skill}`;
+
+    addBubble('interviewer', firstQ);
+
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${proto}//${location.host}/ws/${sid}`);
+
+    ws.onmessage = ({ data }) => {
+      const { feedback, execution_result } = JSON.parse(data);
+      removeTyping();
+      addBubble('interviewer', feedback, execution_result);
+      setWaiting(false);
+    };
+    ws.onclose = () => addSys('Session ended.');
+    ws.onerror = () => addSys('Connection lost.');
+  }
+
+  /* ── Render helpers ── */
+  function addBubble(role, text, exec = null) {
+    const msgs = document.getElementById('messages');
+    const wrap = document.createElement('div');
+    wrap.className = `msg-wrap ${role}`;
+
+    const lbl = document.createElement('div');
+    lbl.className = 'msg-label';
+    lbl.textContent = role === 'interviewer' ? 'Interviewer' : 'You';
+
+    const bub = document.createElement('div');
+    bub.className = `bubble ${role}`;
+    bub.innerHTML = md(text);
+
+    wrap.append(lbl, bub);
+
+    if (exec != null) {
+      const v = document.createElement('div');
+      v.className = `verdict ${exec.passed ? 'pass' : 'fail'}`;
+      v.textContent = exec.passed ? '✓  All tests passed' : '✗  Tests failed';
+      bub.appendChild(v);
+    }
+
+    msgs.appendChild(wrap);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function addSys(msg) {
+    const el = document.createElement('div');
+    el.className = 'sys-msg'; el.textContent = msg;
+    document.getElementById('messages').appendChild(el);
+  }
+
+  function addTyping() {
+    const msgs = document.getElementById('messages');
+    const el = document.createElement('div');
+    el.id = 'typing'; el.className = 'typing';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function removeTyping() { document.getElementById('typing')?.remove(); }
+
+  /* Minimal markdown: fenced code, inline code, bold, newlines */
+  function md(s) {
+    return s
+      .replace(/```(\w*)\n([\s\S]*?)```/g, (_, _l, code) =>
+        `<pre><code>${esc(code.trim())}</code></pre>`)
+      .replace(/`([^`\n]+)`/g, (_, c) => `<code>${esc(c)}</code>`)
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* ── Send message ── */
+  function setWaiting(v) {
+    busy = v;
+    document.getElementById('send-btn').disabled = v;
+    editor.setReadOnly(v);
+  }
+
+  function send() {
+    if (busy || !ws) return;
+    const text = editor.getValue().trim();
+    if (!text) return;
+
+    addBubble('candidate', text);
+    editor.setValue('');
+    editor.focus();
+    setWaiting(true);
+    addTyping();
+    ws.send(text);
+  }
+
+  document.getElementById('send-btn').addEventListener('click', send);
+</script>
+</body>
+</html>
