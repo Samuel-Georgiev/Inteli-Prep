@@ -1,0 +1,200 @@
+[
+  {
+    "id": "arrays_easy_001",
+    "topic": "arrays",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`. You may assume exactly one solution exists and you may not use the same element twice. Return the answer in any order.\n\n**Constraints:** 2 \u2264 nums.length \u2264 10\u2074, \u221210\u2079 \u2264 nums[i] \u2264 10\u2079\n\n**Examples**\n\n```\nInput:  nums = [2, 7, 11, 15], target = 9\nOutput: [0, 1]\n\nInput:  nums = [3, 2, 4], target = 6\nOutput: [1, 2]\n\nInput:  nums = [3, 3], target = 6\nOutput: [0, 1]\n```\n\n**Follow-up**\n\nCan you improve your solution from O(n\u00b2) to O(n) time?\n\n**Evaluation**\n\nBrute force: O(n\u00b2). Optimal: O(n) with a hash map. Edge cases: duplicates, negative numbers, target of zero."
+  },
+  {
+    "id": "arrays_medium_001",
+    "topic": "arrays",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an integer array `nums`, find the contiguous subarray (containing at least one number) with the largest sum and return its sum.\n\n**Constraints:** 1 \u2264 nums.length \u2264 10\u2075, \u221210\u2074 \u2264 nums[i] \u2264 10\u2074\n\n**Examples**\n\n```\nInput:  nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\nOutput: 6\nExplanation: Subarray [4, -1, 2, 1] has the largest sum.\n\nInput:  nums = [1]\nOutput: 1\n\nInput:  nums = [5, 4, -1, 7, 8]\nOutput: 23\n```\n\n**Follow-up**\n\nIf you solved this in O(n), can you also return the start and end indices of the subarray?\n\n**Evaluation**\n\nExpected: O(n) time, O(1) space using Kadane\u2019s algorithm. Edge cases: all-negative array (answer is the largest single element), single element."
+  },
+  {
+    "id": "arrays_medium_002",
+    "topic": "arrays",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an integer array `nums`, return an array `answer` such that `answer[i]` equals the product of all elements of `nums` except `nums[i]`. You must solve it in O(n) time without using division.\n\n**Constraints:** 2 \u2264 nums.length \u2264 10\u2075, \u221230 \u2264 nums[i] \u2264 30\n\n**Examples**\n\n```\nInput:  nums = [1, 2, 3, 4]\nOutput: [24, 12, 8, 6]\n\nInput:  nums = [2, 3, 4]\nOutput: [12, 8, 6]\n\nInput:  nums = [-1, 1, 0, -3, 3]\nOutput: [0, 0, 9, 0, 0]\n```\n\n**Follow-up**\n\nCan you solve it in O(1) extra space (not counting the output array)?\n\n**Evaluation**\n\nExpected: two-pass prefix/suffix product, O(n) time, O(1) extra space. Edge cases: array with one zero (all output zero except that position), array with two or more zeros (all output zero)."
+  },
+  {
+    "id": "arrays_hard_001",
+    "topic": "arrays",
+    "difficulty": "hard",
+    "text": "**Problem**\n\nGiven `n` non-negative integers representing an elevation map where each bar has width 1, compute how much water can be trapped after raining.\n\n**Constraints:** 1 \u2264 n \u2264 2 \u00d7 10\u2074, 0 \u2264 height[i] \u2264 10\u2075\n\n**Examples**\n\n```\nInput:  height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]\nOutput: 6\n\nInput:  height = [4, 2, 0, 3, 2, 5]\nOutput: 9\n\nInput:  height = [3, 0, 3]\nOutput: 3\n```\n\n**Follow-up**\n\nYour O(n) space solution uses prefix/suffix max arrays. Can you reduce it to O(1) space using two pointers?\n\n**Evaluation**\n\nAcceptable: O(n) time, O(n) space with prefix/suffix arrays. Optimal: O(n) time, O(1) space two-pointer approach. Edge cases: flat array, strictly increasing, single bar."
+  },
+  {
+    "id": "strings_easy_001",
+    "topic": "strings",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven a string `s`, determine if it is a palindrome, considering only alphanumeric characters and ignoring case.\n\n**Examples**\n\n```\nInput:  s = \"A man, a plan, a canal: Panama\"\nOutput: True\n\nInput:  s = \"race a car\"\nOutput: False\n\nInput:  s = \" \"\nOutput: True\n```\n\n**Follow-up**\n\nHow would you solve this in-place with two pointers, without creating a cleaned copy of the string?\n\n**Evaluation**\n\nExpected: O(n) time, O(1) extra space with two-pointer approach. Edge cases: empty string (True), all non-alphanumeric (True), single character (True)."
+  },
+  {
+    "id": "strings_medium_001",
+    "topic": "strings",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven a string `s`, find the length of the longest substring without repeating characters.\n\n**Constraints:** 0 \u2264 s.length \u2264 5 \u00d7 10\u2074\n\n**Examples**\n\n```\nInput:  s = \"abcabcbb\"\nOutput: 3\nExplanation: \"abc\" is the longest substring without repeating characters.\n\nInput:  s = \"bbbbb\"\nOutput: 1\n\nInput:  s = \"pwwkew\"\nOutput: 3\nExplanation: \"wke\" has length 3.\n```\n\n**Follow-up**\n\nCan you extend your solution to return the actual substring, not just its length?\n\n**Evaluation**\n\nExpected: O(n) sliding window with a hash set. Edge cases: empty string (return 0), all unique (return full length), single character (return 1)."
+  },
+  {
+    "id": "strings_medium_002",
+    "topic": "strings",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an array of strings `strs`, group the anagrams together and return them in any order. Two strings are anagrams if they contain the same characters in any order.\n\n**Examples**\n\n```\nInput:  strs = [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]\nOutput: [[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]\n\nInput:  strs = [\"\"]\nOutput: [[\"\"]]\n\nInput:  strs = [\"a\"]\nOutput: [[\"a\"]]\n```\n\n**Follow-up**\n\nUsing a sorted string as the key is O(k log k) per string. Can you use a character-count tuple to bring it to O(k)?\n\n**Evaluation**\n\nExpected: O(n \u00d7 k log k) with sorted key, or O(n \u00d7 k) with count tuple key. Edge cases: empty strings, all strings identical, single-character strings."
+  },
+  {
+    "id": "strings_hard_001",
+    "topic": "strings",
+    "difficulty": "hard",
+    "text": "**Problem**\n\nGiven two strings `s` and `t`, return the minimum window substring of `s` such that every character in `t` (including duplicates) is included. If no such substring exists, return `\"\"`.\n\n**Constraints:** 1 \u2264 s.length, t.length \u2264 10\u2075\n\n**Examples**\n\n```\nInput:  s = \"ADOBECODEBANC\", t = \"ABC\"\nOutput: \"BANC\"\n\nInput:  s = \"a\", t = \"a\"\nOutput: \"a\"\n\nInput:  s = \"a\", t = \"aa\"\nOutput: \"\"\n```\n\n**Follow-up**\n\nWhat if you needed to find all minimum-length windows, not just one?\n\n**Evaluation**\n\nExpected: O(|s| + |t|) sliding window with two frequency maps and a \u2018formed\u2019 counter. Edge cases: t longer than s, t has duplicate characters, no valid window."
+  },
+  {
+    "id": "trees_easy_001",
+    "topic": "trees",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven the root of a binary tree, return its maximum depth \u2014 the number of nodes along the longest path from root to the farthest leaf.\n\n**Examples**\n\n```\nInput:  root = [3, 9, 20, null, null, 15, 7]\nOutput: 3\n\nInput:  root = [1, null, 2]\nOutput: 2\n\nInput:  root = []\nOutput: 0\n```\n\n**Follow-up**\n\nHow would you find the minimum depth instead? What changes?\n\n**Evaluation**\n\nExpected: O(n) time. Solvable recursively (DFS) or iteratively (BFS). Edge cases: null root (return 0), single node (return 1), skewed tree."
+  },
+  {
+    "id": "trees_medium_001",
+    "topic": "trees",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven the root of a binary tree, return the level-order traversal of its node values (left to right, level by level).\n\n**Examples**\n\n```\nInput:  root = [3, 9, 20, null, null, 15, 7]\nOutput: [[3], [9, 20], [15, 7]]\n\nInput:  root = [1]\nOutput: [[1]]\n\nInput:  root = []\nOutput: []\n```\n\n**Follow-up**\n\nHow would you return a zigzag level-order traversal (alternating left-to-right and right-to-left per level)?\n\n**Evaluation**\n\nExpected: O(n) BFS with a queue. Track level boundaries using the queue size at the start of each level. Edge cases: null root, single node, complete binary tree."
+  },
+  {
+    "id": "trees_medium_002",
+    "topic": "trees",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven the root of a binary tree, determine if it is a valid binary search tree (BST). A valid BST requires every node in the left subtree to be strictly less than the node\u2019s value, and every node in the right subtree to be strictly greater.\n\n**Examples**\n\n```\nInput:  root = [2, 1, 3]\nOutput: True\n\nInput:  root = [5, 1, 4, null, null, 3, 6]\nOutput: False\nExplanation: Right child 4 is less than root 5.\n\nInput:  root = [2, 2, 2]\nOutput: False\n```\n\n**Follow-up**\n\nA common mistake is only comparing a node with its direct children. What test case would break that naive approach?\n\n**Evaluation**\n\nExpected: O(n) time, O(h) space. Pass min/max bounds down the recursion. Common bug: checking only immediate parent, not full subtree constraints."
+  },
+  {
+    "id": "trees_hard_001",
+    "topic": "trees",
+    "difficulty": "hard",
+    "text": "**Problem**\n\nGiven the root of a binary tree, return the maximum path sum. A path is any sequence of nodes connected by edges; it need not pass through the root. Each node can appear at most once and the path must contain at least one node.\n\n**Examples**\n\n```\nInput:  root = [1, 2, 3]\nOutput: 6\nExplanation: Path 2 \u2192 1 \u2192 3 gives sum 6.\n\nInput:  root = [-10, 9, 20, null, null, 15, 7]\nOutput: 42\nExplanation: Path 15 \u2192 20 \u2192 7 gives sum 42.\n\nInput:  root = [-3]\nOutput: -3\n```\n\n**Follow-up**\n\nWhy can\u2019t a path branch at two nodes? What constraint makes that invalid?\n\n**Evaluation**\n\nExpected: O(n) DFS. Key insight: for upward propagation, a node can contribute at most one branch (left or right, whichever is larger and positive). Update the global answer with left_gain + node.val + right_gain at each node. Edge cases: all-negative tree, single node."
+  },
+  {
+    "id": "graphs_medium_001",
+    "topic": "graphs",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an `m \u00d7 n` 2D binary grid where `'1'` represents land and `'0'` water, return the number of islands. An island is surrounded by water and formed by connecting adjacent land cells horizontally or vertically.\n\n**Examples**\n\n```\nInput:\ngrid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],\n        [\"1\",\"1\",\"0\",\"1\",\"0\"],\n        [\"1\",\"1\",\"0\",\"0\",\"0\"],\n        [\"0\",\"0\",\"0\",\"0\",\"0\"]]\nOutput: 1\n\nInput:\ngrid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],\n        [\"1\",\"1\",\"0\",\"0\",\"0\"],\n        [\"0\",\"0\",\"1\",\"0\",\"0\"],\n        [\"0\",\"0\",\"0\",\"1\",\"1\"]]\nOutput: 3\n```\n\n**Follow-up**\n\nCould you solve this using Union-Find instead of DFS/BFS?\n\n**Evaluation**\n\nExpected: O(m \u00d7 n) DFS/BFS, marking visited cells. Edge cases: empty grid, all water (return 0), all land (return 1), single cell."
+  },
+  {
+    "id": "graphs_medium_002",
+    "topic": "graphs",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nThere are `n` rooms labelled `0` to `n-1`. You start in room `0`. Each room may contain keys to other rooms. Given an array `rooms` where `rooms[i]` is the list of keys in room `i`, return `True` if you can visit every room, otherwise `False`.\n\n**Examples**\n\n```\nInput:  rooms = [[1], [2], [3], []]\nOutput: True\nExplanation: 0 \u2192 1 \u2192 2 \u2192 3.\n\nInput:  rooms = [[1, 3], [3, 0, 1], [2], [0]]\nOutput: False\nExplanation: Room 2 is unreachable.\n\nInput:  rooms = [[2, 1], [], [1]]\nOutput: True\n```\n\n**Follow-up**\n\nHow would you find the set of rooms that are permanently unreachable?\n\n**Evaluation**\n\nExpected: O(n + e) BFS/DFS from node 0. Edge cases: single room (return True), no keys in room 0 and n > 1 (return False)."
+  },
+  {
+    "id": "graphs_hard_001",
+    "topic": "graphs",
+    "difficulty": "hard",
+    "text": "**Problem**\n\nThere are `numCourses` courses labelled `0` to `numCourses-1`. `prerequisites[i] = [a, b]` means you must complete course `b` before course `a`. Return `True` if you can finish all courses, `False` if a cycle makes it impossible.\n\n**Examples**\n\n```\nInput:  numCourses = 2, prerequisites = [[1, 0]]\nOutput: True\n\nInput:  numCourses = 2, prerequisites = [[1, 0], [0, 1]]\nOutput: False\nExplanation: Courses 0 and 1 form a cycle.\n\nInput:  numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\nOutput: True\n```\n\n**Follow-up**\n\nIf it is possible to finish all courses, return one valid ordering.\n\n**Evaluation**\n\nExpected: O(V + E) cycle detection via DFS (visited / in-stack arrays) or Kahn\u2019s algorithm (BFS topological sort). Edge cases: no prerequisites (always True), self-loop (always False)."
+  },
+  {
+    "id": "dynamic_programming_medium_001",
+    "topic": "dynamic programming",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nYou are climbing a staircase with `n` steps. Each time you can climb 1 or 2 steps. In how many distinct ways can you reach the top?\n\n**Examples**\n\n```\nInput:  n = 2\nOutput: 2\nExplanation: 1+1 or 2.\n\nInput:  n = 3\nOutput: 3\nExplanation: 1+1+1, 1+2, or 2+1.\n\nInput:  n = 5\nOutput: 8\n```\n\n**Follow-up**\n\nWhat if you could also climb 3 steps at a time? How does the recurrence change?\n\n**Evaluation**\n\nExpected: O(n) time, O(1) space. This is the Fibonacci recurrence: ways(n) = ways(n-1) + ways(n-2). Edge cases: n=1 (return 1)."
+  },
+  {
+    "id": "dynamic_programming_medium_002",
+    "topic": "dynamic programming",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an integer array `nums`, return the length of the longest strictly increasing subsequence. A subsequence is derived by deleting some elements without changing the order of the remaining elements.\n\n**Examples**\n\n```\nInput:  nums = [10, 9, 2, 5, 3, 7, 101, 18]\nOutput: 4\nExplanation: [2, 3, 7, 101] has length 4.\n\nInput:  nums = [0, 1, 0, 3, 2, 3]\nOutput: 4\n\nInput:  nums = [7, 7, 7, 7, 7]\nOutput: 1\n```\n\n**Follow-up**\n\nCan you improve your O(n\u00b2) DP solution to O(n log n) using binary search (patience sorting)?\n\n**Evaluation**\n\nExpected O(n\u00b2) DP: dp[i] = max(dp[j]+1) for all j < i where nums[j] < nums[i]. Edge cases: all decreasing (return 1), all equal (return 1), single element (return 1)."
+  },
+  {
+    "id": "dynamic_programming_hard_001",
+    "topic": "dynamic programming",
+    "difficulty": "hard",
+    "text": "**Problem**\n\nGiven an integer array `coins` of different denominations and an integer `amount`, return the minimum number of coins needed to make up `amount`. If it cannot be made, return `-1`. Each denomination may be used any number of times.\n\n**Examples**\n\n```\nInput:  coins = [1, 5, 11], amount = 15\nOutput: 3\nExplanation: 5 + 5 + 5 = 15.\n\nInput:  coins = [1, 2, 5], amount = 11\nOutput: 3\nExplanation: 5 + 5 + 1 = 11.\n\nInput:  coins = [2], amount = 3\nOutput: -1\n```\n\n**Follow-up**\n\nHow would you also return the actual coins used, not just the count?\n\n**Evaluation**\n\nExpected: O(amount \u00d7 len(coins)) bottom-up DP. dp[i] = min(dp[i-c]+1) for each coin c. Edge cases: amount=0 (return 0), no valid combination (return -1)."
+  },
+  {
+    "id": "binary_search_easy_001",
+    "topic": "binary search",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven a sorted array of integers `nums` and a `target`, return the index of `target` in the array. If it does not exist, return `-1`. You must write an O(log n) algorithm.\n\n**Examples**\n\n```\nInput:  nums = [-1, 0, 3, 5, 9, 12], target = 9\nOutput: 4\n\nInput:  nums = [-1, 0, 3, 5, 9, 12], target = 2\nOutput: -1\n\nInput:  nums = [5], target = 5\nOutput: 0\n```\n\n**Follow-up**\n\nWhat if `nums` can contain duplicates? Return the leftmost occurrence of `target`.\n\n**Evaluation**\n\nExpected: O(log n) binary search. Common bugs: off-by-one (`left <= right`), integer overflow in mid (`left + (right - left) // 2`). Edge cases: empty array, target outside range."
+  },
+  {
+    "id": "binary_search_medium_001",
+    "topic": "binary search",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nA sorted array has been rotated at an unknown pivot. Given the array `nums` (all unique values) and a `target`, return the index of `target` or `-1` if not found. You must achieve O(log n) time.\n\n**Examples**\n\n```\nInput:  nums = [4, 5, 6, 7, 0, 1, 2], target = 0\nOutput: 4\n\nInput:  nums = [4, 5, 6, 7, 0, 1, 2], target = 3\nOutput: -1\n\nInput:  nums = [1], target = 0\nOutput: -1\n```\n\n**Follow-up**\n\nHow would you handle the case where the array may contain duplicates?\n\n**Evaluation**\n\nExpected: O(log n) modified binary search. Key insight: one half is always sorted \u2014 determine which, then check if target falls within it. Edge cases: no rotation, single element, target at pivot."
+  },
+  {
+    "id": "binary_search_medium_002",
+    "topic": "binary search",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nA sorted array has been rotated at an unknown pivot. Given the rotated array `nums` (all unique), find and return its minimum element. You must achieve O(log n) time.\n\n**Examples**\n\n```\nInput:  nums = [3, 4, 5, 1, 2]\nOutput: 1\n\nInput:  nums = [4, 5, 6, 7, 0, 1, 2]\nOutput: 0\n\nInput:  nums = [11, 13, 15, 17]\nOutput: 11\n```\n\n**Follow-up**\n\nHow does your solution change if the array may contain duplicates?\n\n**Evaluation**\n\nExpected: O(log n). Compare nums[mid] with nums[right]: if nums[mid] > nums[right], the minimum is in the right half; otherwise it\u2019s in the left half (including mid). Edge cases: no rotation (return first element), two elements."
+  },
+  {
+    "id": "linked_lists_easy_001",
+    "topic": "linked lists",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven the head of a singly linked list, reverse the list and return the new head.\n\n**Examples**\n\n```\nInput:  head = [1, 2, 3, 4, 5]\nOutput: [5, 4, 3, 2, 1]\n\nInput:  head = [1, 2]\nOutput: [2, 1]\n\nInput:  head = []\nOutput: []\n```\n\n**Follow-up**\n\nCan you solve this both iteratively and recursively? What is the space complexity of each?\n\n**Evaluation**\n\nExpected: O(n) time, O(1) space (iterative with prev/curr/next pointers). Recursive uses O(n) stack space. Edge cases: empty list, single node."
+  },
+  {
+    "id": "linked_lists_medium_001",
+    "topic": "linked lists",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nYou are given the heads of two sorted linked lists `list1` and `list2`. Merge them into one sorted list and return its head.\n\n**Examples**\n\n```\nInput:  list1 = [1, 2, 4], list2 = [1, 3, 4]\nOutput: [1, 1, 2, 3, 4, 4]\n\nInput:  list1 = [], list2 = []\nOutput: []\n\nInput:  list1 = [], list2 = [0]\nOutput: [0]\n```\n\n**Follow-up**\n\nHow would you merge K sorted linked lists efficiently?\n\n**Evaluation**\n\nExpected: O(n + m) time, O(1) space using a dummy head node. Recursive solution is clean but uses O(n + m) stack space. Edge cases: both empty, one empty, different lengths."
+  },
+  {
+    "id": "linked_lists_medium_002",
+    "topic": "linked lists",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven the head of a linked list, remove the `n`-th node from the end of the list and return its head. Try to solve it in a single pass.\n\n**Constraints:** 1 \u2264 n \u2264 length of list\n\n**Examples**\n\n```\nInput:  head = [1, 2, 3, 4, 5], n = 2\nOutput: [1, 2, 3, 5]\n\nInput:  head = [1], n = 1\nOutput: []\n\nInput:  head = [1, 2], n = 1\nOutput: [1]\n```\n\n**Follow-up**\n\nWhy is a dummy head node helpful here?\n\n**Evaluation**\n\nExpected: O(L) one-pass with two pointers spaced n+1 apart. A dummy head handles removal of the first node cleanly. Edge cases: remove the head, single-element list."
+  },
+  {
+    "id": "hash_tables_easy_001",
+    "topic": "hash tables",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nGiven an integer array `nums`, return `True` if any value appears at least twice, and `False` if every element is distinct.\n\n**Examples**\n\n```\nInput:  nums = [1, 2, 3, 1]\nOutput: True\n\nInput:  nums = [1, 2, 3, 4]\nOutput: False\n\nInput:  nums = [1, 1, 1, 3, 3, 4, 3, 2, 4, 2]\nOutput: True\n```\n\n**Follow-up**\n\nCould you solve this by sorting instead? Compare the trade-offs in time and space.\n\n**Evaluation**\n\nExpected: O(n) time, O(n) space with a hash set. Sorting approach: O(n log n) time, O(1) space. Edge cases: empty array (False), single element (False)."
+  },
+  {
+    "id": "hash_tables_medium_001",
+    "topic": "hash tables",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an integer array `nums` and an integer `k`, return the `k` most frequent elements in any order.\n\n**Examples**\n\n```\nInput:  nums = [1, 1, 1, 2, 2, 3], k = 2\nOutput: [1, 2]\n\nInput:  nums = [1], k = 1\nOutput: [1]\n\nInput:  nums = [4, 4, 4, 6, 6, 1], k = 2\nOutput: [4, 6]\n```\n\n**Follow-up**\n\nCan you solve this in O(n) time using bucket sort instead of a heap?\n\n**Evaluation**\n\nExpected: O(n log k) with a min-heap of size k. Optimal: O(n) bucket sort (bucket index = frequency). Edge cases: k equals array length, all elements have equal frequency."
+  },
+  {
+    "id": "hash_tables_medium_002",
+    "topic": "hash tables",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nDesign a data structure that supports three operations in O(1) average time:\n- `insert(val)` \u2014 insert val if not present; return True if inserted, False if already present.\n- `remove(val)` \u2014 remove val if present; return True if removed, False if not present.\n- `getRandom()` \u2014 return a random element with equal probability.\n\n**Examples**\n\n```\nobj = RandomizedSet()\nobj.insert(1)    \u2192 True\nobj.remove(2)    \u2192 False\nobj.insert(2)    \u2192 True\nobj.getRandom()  \u2192 1 or 2 (equal probability)\nobj.remove(1)    \u2192 True\nobj.insert(2)    \u2192 False\nobj.getRandom()  \u2192 2\n```\n\n**Follow-up**\n\nWhy can\u2019t you use just a hash map for this? What makes `getRandom()` hard without a list?\n\n**Evaluation**\n\nExpected: combine a list (O(1) random access) and a hash map (O(1) lookup/delete). Key trick: swap the target with the last element before popping to keep deletion O(1). Edge cases: removing the last element, single-element set."
+  },
+  {
+    "id": "recursion_easy_001",
+    "topic": "recursion",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nImplement a function to compute the `n`-th Fibonacci number, where F(0) = 0, F(1) = 1, and F(n) = F(n-1) + F(n-2).\n\n**Examples**\n\n```\nInput:  n = 0\nOutput: 0\n\nInput:  n = 5\nOutput: 5\n\nInput:  n = 10\nOutput: 55\n```\n\n**Follow-up**\n\nYour naive recursive solution is O(2\u207f). How does memoization bring it to O(n)? Can you achieve O(1) space with a bottom-up approach?\n\n**Evaluation**\n\nExpected: O(n) iterative or memoised solution. Naive recursion is acceptable as a starting point. Edge cases: n=0 (return 0), n=1 (return 1)."
+  },
+  {
+    "id": "recursion_medium_001",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven `n` pairs of parentheses, write a function to generate all combinations of well-formed parentheses.\n\n**Examples**\n\n```\nInput:  n = 1\nOutput: [\"()\"]\n\nInput:  n = 2\nOutput: [\"(())\", \"()()\"]\n\nInput:  n = 3\nOutput: [\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]\n```\n\n**Follow-up**\n\nHow many valid combinations exist for `n` pairs? (This is the n-th Catalan number.)\n\n**Evaluation**\n\nExpected: backtracking \u2014 add `(` when open_count < n, add `)` when close_count < open_count. Total output size is O(4\u207f / \u221an). Edge cases: n=0 (return [\"\"]), n=1 (return [\"()\"])."
+  },
+  {
+    "id": "recursion_medium_002",
+    "topic": "recursion",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an array `nums` of distinct integers, return all possible permutations in any order.\n\n**Examples**\n\n```\nInput:  nums = [1, 2, 3]\nOutput: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]\n\nInput:  nums = [0, 1]\nOutput: [[0,1],[1,0]]\n\nInput:  nums = [1]\nOutput: [[1]]\n```\n\n**Follow-up**\n\nHow would you generate permutations if the array can contain duplicates (no duplicate permutations in output)?\n\n**Evaluation**\n\nExpected: O(n \u00d7 n!) time and space. Backtracking via swap: swap nums[start] with nums[i], recurse, then swap back. Edge cases: single element (return [[element]])."
+  },
+  {
+    "id": "sorting_easy_001",
+    "topic": "sorting",
+    "difficulty": "easy",
+    "text": "**Problem**\n\nYou are given two sorted integer arrays `nums1` and `nums2`, and two integers `m` and `n` representing the number of valid elements in each. Merge `nums2` into `nums1` in-place so that `nums1` becomes sorted. `nums1` has length `m + n`; the last `n` positions are zeroed out as placeholders.\n\n**Examples**\n\n```\nInput:  nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3\nOutput: [1,2,2,3,5,6]\n\nInput:  nums1 = [1], m = 1, nums2 = [], n = 0\nOutput: [1]\n\nInput:  nums1 = [0], m = 0, nums2 = [1], n = 1\nOutput: [1]\n```\n\n**Follow-up**\n\nWhy is it easier and more efficient to fill from the back of `nums1` rather than the front?\n\n**Evaluation**\n\nExpected: O(m + n) time, O(1) space by filling from the back with three pointers. Edge cases: `nums2` is empty, `m = 0`."
+  },
+  {
+    "id": "sorting_medium_001",
+    "topic": "sorting",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an array `nums` with `n` elements coloured red, white, or blue (0, 1, 2), sort them in-place so identical colours are adjacent in the order red, white, blue. You must use only one pass and no library sort.\n\n**Examples**\n\n```\nInput:  nums = [2, 0, 2, 1, 1, 0]\nOutput: [0, 0, 1, 1, 2, 2]\n\nInput:  nums = [2, 0, 1]\nOutput: [0, 1, 2]\n\nInput:  nums = [0]\nOutput: [0]\n```\n\n**Follow-up**\n\nWhy does a two-pass counting approach work, and what makes the one-pass Dutch National Flag algorithm more elegant?\n\n**Evaluation**\n\nExpected: O(n) one-pass Dutch National Flag with three pointers (low, mid, high). Edge cases: all one colour, already sorted, reverse sorted."
+  },
+  {
+    "id": "sorting_medium_002",
+    "topic": "sorting",
+    "difficulty": "medium",
+    "text": "**Problem**\n\nGiven an integer array `nums` and an integer `k`, return the `k`-th largest element in the array. Note: this is the `k`-th largest in sorted order, not the `k`-th distinct element. You must solve it without fully sorting the array.\n\n**Examples**\n\n```\nInput:  nums = [3, 2, 1, 5, 6, 4], k = 2\nOutput: 5\n\nInput:  nums = [3, 2, 3, 1, 2, 4, 5, 5, 6], k = 4\nOutput: 4\n\nInput:  nums = [1], k = 1\nOutput: 1\n```\n\n**Follow-up**\n\nWhat are the average and worst-case complexities of Quickselect? When would you prefer a heap instead?\n\n**Evaluation**\n\nExpected: O(n) average Quickselect or O(n log k) min-heap of size k. Full sort (O(n log n)) is acceptable but not optimal. Edge cases: k=1 (maximum), k=n (minimum), duplicates."
+  }
+]
